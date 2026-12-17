@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mini Chamados</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <section id="tela-login">
+      <h1>Mini Chamados</h1>
+      <form id="form-login" novalidate>
+        <label for="email">E-mail</label>
+        <input id="email" type="email">
+        <label for="senha">Senha</label>
+        <input id="senha" type="password">
+        <p class="erro" id="erro-login"></p>
+        <button>Entrar</button>
+      </form>
+    </section>
+
+    <section id="tela-lista" hidden>
+      <h1>Chamados</h1>
+      <div class="acoes">
+        <button id="btn-novo">Novo chamado</button>
+        <button id="btn-sair" class="secundario">Sair</button>
+      </div>
+      <label for="filtro">Filtrar por status</label>
+      <select id="filtro">
+        <option>Todos</option>
+        <option>Aberto</option>
+        <option>Em andamento</option>
+        <option>Resolvido</option>
+      </select>
+      <ul id="lista"></ul>
+      <p id="vazio" hidden>Nenhum chamado encontrado</p>
+      <button id="btn-restaurar" class="secundario">Restaurar dados iniciais</button>
+    </section>
+
+    <section id="tela-novo" hidden>
+      <h1>Novo chamado</h1>
+      <form id="form-novo" novalidate>
+        <label for="titulo">Título</label>
+        <input id="titulo">
+        <label for="descricao">Descrição</label>
+        <textarea id="descricao" rows="4"></textarea>
+        <label for="prioridade">Prioridade</label>
+        <select id="prioridade">
+          <option value="">Selecione</option>
+          <option>Baixa</option>
+          <option>Média</option>
+          <option>Alta</option>
+        </select>
+        <p class="erro" id="erro-novo"></p>
+        <div class="acoes">
+          <button>Salvar</button>
+          <button type="button" id="btn-cancelar" class="secundario">Cancelar</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="tela-detalhes" hidden>
+      <h1 id="det-titulo"></h1>
+      <p id="det-descricao"></p>
+      <p>Prioridade: <strong id="det-prioridade"></strong></p>
+      <label for="det-status">Status</label>
+      <select id="det-status">
+        <option>Aberto</option>
+        <option>Em andamento</option>
+        <option>Resolvido</option>
+      </select>
+      <p class="erro" id="erro-status"></p>
+      <div class="acoes">
+        <button id="btn-atualizar">Atualizar status</button>
+        <button id="btn-voltar" class="secundario">Voltar</button>
+      </div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
